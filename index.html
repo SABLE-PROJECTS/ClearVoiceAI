@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Mobile-first: fit the screen width, allow the user to zoom if they want to -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- Colour of the phone status bar when the app is installed -->
+  <meta name="theme-color" content="#16796a" />
+  <title>ClearVoice</title>
+
+  <!-- PWA: lets the phone offer "Add to Home Screen" and open full-screen -->
+  <link rel="manifest" href="./manifest.json" />
+  <!-- iOS home-screen icon + full-screen behaviour -->
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="ClearVoice" />
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <h1>ClearVoice</h1>
+  </header>
+
+  <!-- ============ MAIN SCREEN ============ -->
+  <!-- This is what the user normally sees: one big button to take a photo. -->
+  <main id="main-screen" class="screen">
+
+    <p id="intro" class="intro">
+      Take a photo of any confusing text — a medicine box, a form, a notice —
+      and I will explain it simply and read it aloud.
+    </p>
+
+    <!--
+      The <label> is styled to look like a big button.
+      Tapping it opens the phone camera (or the photo gallery).
+      We use a plain file input (NOT a live video stream) because it is far more
+      reliable on iPhone Safari and Android Chrome and needs no camera permission juggling.
+    -->
+    <label for="photo-input" class="big-button" id="take-photo-btn">
+      📷&nbsp; Take or Choose a Photo
+    </label>
+    <input
+      type="file"
+      id="photo-input"
+      accept="image/*"
+      capture="environment"
+      hidden
+    />
+
+    <!-- Live status line ("Reading…", errors, etc). aria-live means screen readers announce it. -->
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <!-- The result of reading the photo appears here -->
+    <section id="result" class="result" hidden>
+      <p id="result-text" class="result-text"></p>
+      <button id="replay-btn" class="big-button secondary" type="button">
+        🔊&nbsp; Read Again
+      </button>
+    </section>
+
+    <button id="settings-btn" class="link-button" type="button">⚙️ Settings</button>
+  </main>
+
+  <!-- ============ SETTINGS SCREEN ============ -->
+  <!-- Hidden until the user taps "Settings". Holds the API key + language choice. -->
+  <section id="settings-screen" class="screen" hidden>
+    <h2>Settings</h2>
+
+    <label for="lang-select" class="field-label">Language for explanations</label>
+    <select id="lang-select" class="big-input"></select>
+
+    <label for="api-key-input" class="field-label">Your Google Gemini key</label>
+    <input
+      type="text"
+      id="api-key-input"
+      class="big-input"
+      placeholder="Paste your key here"
+      autocomplete="off"
+      autocapitalize="off"
+      autocorrect="off"
+      spellcheck="false"
+    />
+    <p class="help-text">
+      This is free. Get a key from Google AI Studio, then paste it above.
+      It is saved only on this device and is sent only to Google.
+    </p>
+    <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"
+       class="link-button">Open Google AI Studio →</a>
+
+    <button id="save-settings-btn" class="big-button" type="button">Save</button>
+    <button id="clear-cache-btn" class="big-button secondary" type="button">Clear saved result</button>
+    <button id="back-btn" class="link-button" type="button">← Back</button>
+
+    <p id="settings-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <script src="./app.js"></script>
+</body>
+</html>
